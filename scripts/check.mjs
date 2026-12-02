@@ -4,7 +4,7 @@ import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site } from '../content/site.mjs';
 import { OLD_URLS } from '../content/redirects.mjs';
-import { vercelConfig } from './render.mjs';
+import { vercelConfig, withSlash } from './render.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'site');
@@ -104,7 +104,8 @@ const toRe = src => new RegExp('^' + src
   .replace(/\/:(\w+)\*/g, '(?:/.*)?')
   .replace(/:(\w+)/g, '([^/]+)') + '/?$');
 for (const [from, want] of OLD_URLS) {
-  const hit = vercel.redirects.find(r => toRe(r.source).test(from));
+  // Vercel's trailingSlash step runs first: /pages/contact → /pages/contact/, then redirects match
+  const hit = vercel.redirects.find(r => toRe(r.source).test(withSlash(from)));
   if (!hit) { if (!exists(from)) err('redirects', `${from} has no redirect and no page`); continue; }
   if (hit.destination !== want) err('redirects', `${from} → ${hit.destination}, expected ${want}`);
   if (!exists(hit.destination)) err('redirects', `${from} → ${hit.destination} which does not exist`);

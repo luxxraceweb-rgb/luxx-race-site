@@ -8,277 +8,277 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/collections",
+      "source": "/collections/",
       "destination": "/shop/",
       "permanent": true
     },
     {
-      "source": "/collections/all",
+      "source": "/collections/all/",
       "destination": "/shop/",
       "permanent": true
     },
     {
-      "source": "/collections/frontpage",
+      "source": "/collections/frontpage/",
       "destination": "/shop/",
       "permanent": true
     },
     {
-      "source": "/collections/exhaust-mufflers-tips",
+      "source": "/collections/exhaust-mufflers-tips/",
       "destination": "/shop/exhaust/",
       "permanent": true
     },
     {
-      "source": "/collections/air-intakes",
+      "source": "/collections/air-intakes/",
       "destination": "/shop/air-intakes/",
       "permanent": true
     },
     {
-      "source": "/collections/body-aero",
+      "source": "/collections/body-aero/",
       "destination": "/shop/body-aero/",
       "permanent": true
     },
     {
-      "source": "/collections/driveline",
+      "source": "/collections/driveline/",
       "destination": "/shop/driveline/",
       "permanent": true
     },
     {
-      "source": "/collections/electronics",
+      "source": "/collections/electronics/",
       "destination": "/shop/electronics/",
       "permanent": true
     },
     {
-      "source": "/collections/engine",
+      "source": "/collections/engine/",
       "destination": "/shop/engine/",
       "permanent": true
     },
     {
-      "source": "/collections/exhaust",
+      "source": "/collections/exhaust/",
       "destination": "/shop/exhaust/",
       "permanent": true
     },
     {
-      "source": "/collections/fuel-system",
+      "source": "/collections/fuel-system/",
       "destination": "/shop/fuel-system/",
       "permanent": true
     },
     {
-      "source": "/collections/suspension",
+      "source": "/collections/suspension/",
       "destination": "/shop/suspension/",
       "permanent": true
     },
     {
-      "source": "/collections/supercharger",
+      "source": "/collections/supercharger/",
       "destination": "/shop/supercharger/",
       "permanent": true
     },
     {
-      "source": "/collections/turbocharger",
+      "source": "/collections/turbocharger/",
       "destination": "/shop/turbocharger/",
       "permanent": true
     },
     {
-      "source": "/collections/tires",
+      "source": "/collections/tires/",
       "destination": "/shop/tires/",
       "permanent": true
     },
     {
-      "source": "/collections/wheels",
+      "source": "/collections/wheels/",
       "destination": "/shop/wheels/",
       "permanent": true
     },
     {
-      "source": "/collections/accessories",
+      "source": "/collections/accessories/",
       "destination": "/shop/accessories/",
       "permanent": true
     },
     {
-      "source": "/collections/apparel",
+      "source": "/collections/apparel/",
       "destination": "/shop/apparel/",
       "permanent": true
     },
     {
-      "source": "/collections/air-intakes/:rest*",
+      "source": "/collections/air-intakes/:rest*/",
       "destination": "/shop/air-intakes/",
       "permanent": true
     },
     {
-      "source": "/collections/body-aero/:rest*",
+      "source": "/collections/body-aero/:rest*/",
       "destination": "/shop/body-aero/",
       "permanent": true
     },
     {
-      "source": "/collections/driveline/:rest*",
+      "source": "/collections/driveline/:rest*/",
       "destination": "/shop/driveline/",
       "permanent": true
     },
     {
-      "source": "/collections/electronics/:rest*",
+      "source": "/collections/electronics/:rest*/",
       "destination": "/shop/electronics/",
       "permanent": true
     },
     {
-      "source": "/collections/engine/:rest*",
+      "source": "/collections/engine/:rest*/",
       "destination": "/shop/engine/",
       "permanent": true
     },
     {
-      "source": "/collections/exhaust/:rest*",
+      "source": "/collections/exhaust/:rest*/",
       "destination": "/shop/exhaust/",
       "permanent": true
     },
     {
-      "source": "/collections/fuel-system/:rest*",
+      "source": "/collections/fuel-system/:rest*/",
       "destination": "/shop/fuel-system/",
       "permanent": true
     },
     {
-      "source": "/collections/suspension/:rest*",
+      "source": "/collections/suspension/:rest*/",
       "destination": "/shop/suspension/",
       "permanent": true
     },
     {
-      "source": "/collections/supercharger/:rest*",
+      "source": "/collections/supercharger/:rest*/",
       "destination": "/shop/supercharger/",
       "permanent": true
     },
     {
-      "source": "/collections/turbocharger/:rest*",
+      "source": "/collections/turbocharger/:rest*/",
       "destination": "/shop/turbocharger/",
       "permanent": true
     },
     {
-      "source": "/collections/tires/:rest*",
+      "source": "/collections/tires/:rest*/",
       "destination": "/shop/tires/",
       "permanent": true
     },
     {
-      "source": "/collections/wheels/:rest*",
+      "source": "/collections/wheels/:rest*/",
       "destination": "/shop/wheels/",
       "permanent": true
     },
     {
-      "source": "/collections/accessories/:rest*",
+      "source": "/collections/accessories/:rest*/",
       "destination": "/shop/accessories/",
       "permanent": true
     },
     {
-      "source": "/collections/apparel/:rest*",
+      "source": "/collections/apparel/:rest*/",
       "destination": "/shop/apparel/",
       "permanent": true
     },
     {
-      "source": "/collections/:rest*",
+      "source": "/collections/:rest*/",
       "destination": "/shop/",
       "permanent": true
     },
     {
-      "source": "/products/luxx-race-logo-t-shirt",
+      "source": "/products/luxx-race-logo-t-shirt/",
       "destination": "/shop/apparel/",
       "permanent": true
     },
     {
-      "source": "/products/luxx-race-small-logo-t-shirt",
+      "source": "/products/luxx-race-small-logo-t-shirt/",
       "destination": "/shop/apparel/",
       "permanent": true
     },
     {
-      "source": "/products/:rest*",
+      "source": "/products/:rest*/",
       "destination": "/shop/",
       "permanent": true
     },
     {
-      "source": "/pages/performance-service",
+      "source": "/pages/performance-service/",
       "destination": "/services/",
       "permanent": true
     },
     {
-      "source": "/pages/request-for-quote",
+      "source": "/pages/request-for-quote/",
       "destination": "/contact/?type=quote",
       "permanent": true
     },
     {
-      "source": "/pages/quotes-history",
+      "source": "/pages/quotes-history/",
       "destination": "/contact/?type=quote",
       "permanent": true
     },
     {
-      "source": "/pages/contact",
+      "source": "/pages/contact/",
       "destination": "/contact/",
       "permanent": true
     },
     {
-      "source": "/pages/shop",
+      "source": "/pages/shop/",
       "destination": "/shop/",
       "permanent": true
     },
     {
-      "source": "/pages/ccpa-opt-out",
+      "source": "/pages/ccpa-opt-out/",
       "destination": "/privacy/",
       "permanent": true
     },
     {
-      "source": "/pages/:rest*",
+      "source": "/pages/:rest*/",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/blogs/luxx-race/zr1-intercooler-pump-not-working",
+      "source": "/blogs/luxx-race/zr1-intercooler-pump-not-working/",
       "destination": "/blog/zr1-intercooler-pump-not-working/",
       "permanent": true
     },
     {
-      "source": "/blogs/luxx-race/mkiv-supra-cluster-lighting-upgrade",
+      "source": "/blogs/luxx-race/mkiv-supra-cluster-lighting-upgrade/",
       "destination": "/blog/mkiv-supra-cluster-lighting-upgrade/",
       "permanent": true
     },
     {
-      "source": "/blogs/luxx-race/cts-v3-cold-air-intake-kit-impressions",
+      "source": "/blogs/luxx-race/cts-v3-cold-air-intake-kit-impressions/",
       "destination": "/blog/cts-v3-cold-air-intake-kit-impressions/",
       "permanent": true
     },
     {
-      "source": "/blogs/:rest*",
+      "source": "/blogs/:rest*/",
       "destination": "/blog/",
       "permanent": true
     },
     {
-      "source": "/blogs",
+      "source": "/blogs/",
       "destination": "/blog/",
       "permanent": true
     },
     {
-      "source": "/policies/:rest*",
+      "source": "/policies/:rest*/",
       "destination": "/privacy/",
       "permanent": true
     },
     {
-      "source": "/cart",
+      "source": "/cart/",
       "destination": "/shop/",
       "permanent": true
     },
     {
-      "source": "/cart/:rest*",
+      "source": "/cart/:rest*/",
       "destination": "/shop/",
       "permanent": true
     },
     {
-      "source": "/checkout",
+      "source": "/checkout/",
       "destination": "/shop/",
       "permanent": true
     },
     {
-      "source": "/account",
+      "source": "/account/",
       "destination": "/contact/",
       "permanent": true
     },
     {
-      "source": "/account/:rest*",
+      "source": "/account/:rest*/",
       "destination": "/contact/",
       "permanent": true
     },
     {
-      "source": "/search",
+      "source": "/search/",
       "destination": "/shop/",
       "permanent": true
     },

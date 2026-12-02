@@ -661,6 +661,9 @@ return { files, vercel: vercelConfig(), pages: pages.map(p => p.path) };
 }
 
 // vercel.json is committed (Vercel reads it before building); check.mjs fails if it drifts from this.
+const isFile = p => /\.[a-z0-9]+$/i.test(p.split('/').pop());
+export const withSlash = p => (p.endsWith('/') || isFile(p) || p.includes('sitemap_') ? p : p + '/');
+
 export function vercelConfig() {
 return {
   $schema: 'https://openapi.vercel.sh/vercel.json',
@@ -670,7 +673,8 @@ return {
   outputDirectory: 'site',
   cleanUrls: true,
   trailingSlash: true,
-  redirects: REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: true })),
+  // trailingSlash adds the "/" BEFORE redirects run, so every source except file-like paths must end in "/".
+  redirects: REDIRECTS.map(([source, destination]) => ({ source: withSlash(source), destination, permanent: true })),
   headers: [
     { source: '/(.*)', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },
