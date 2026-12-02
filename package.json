@@ -1,0 +1,12 @@
+{
+  "name": "luxx-race-site",
+  "private": true,
+  "type": "module",
+  "description": "luxxrace.com — static site generator + form handler (Vercel)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "ship": "node scripts/build.mjs && node scripts/check.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
