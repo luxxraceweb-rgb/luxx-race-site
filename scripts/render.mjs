@@ -98,7 +98,7 @@ function footer() {
     </div>
     <div style="display:grid;gap:12px;align-content:start">
       <span id="news-label" style="font:600 10px/1 'JetBrains Mono',monospace;color:#5f5d6b;letter-spacing:.2em;text-transform:uppercase">Build updates</span>
-      <form data-form="newsletter" action="/api/contact" method="post" aria-labelledby="news-label" data-done-msg="You’re on the list." data-required-msg="Enter your email address." style="display:grid;gap:8px">
+      <form data-form="newsletter" action="/api/contact/" method="post" aria-labelledby="news-label" data-done-msg="You’re on the list." data-required-msg="Enter your email address." style="display:grid;gap:8px">
         <input type="hidden" name="type" value="newsletter">
         <div class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></div>
         <div style="display:flex"><label class="sr" for="news-email">Email address</label><input id="news-email" class="fld" type="email" name="email" required autocomplete="email" placeholder="Email address" style="flex:1;font-size:14px;padding:12px"><button type="submit" style="padding:12px 16px;background:var(--acc);color:#0a0a0d;border:0;font:700 11px/1 'Chakra Petch',sans-serif;letter-spacing:.12em;cursor:pointer">JOIN</button></div>
@@ -186,7 +186,7 @@ function leadForm({ idp = 'lf', fixedCategory = null, defaultType = 'quote' } = 
   const cat = fixedCategory && CATEGORIES.find(c => c.id === fixedCategory);
   const L = (id, text, req) => `<label for="${idp}-${id}" style="display:block;margin-bottom:6px;font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#9a98a6">${text}${req ? ' <span style="color:var(--acc)">*</span>' : ''}</label>`;
   return `<div style="${S.card}">
-  <form data-form="${fixedCategory ? 'part-quote' : 'contact'}" action="/api/contact" method="post" novalidate data-required-msg="Name, phone and email are required.">
+  <form data-form="${fixedCategory ? 'part-quote' : 'contact'}" action="/api/contact/" method="post" novalidate data-required-msg="Name, phone and email are required.">
     ${fixedCategory
       ? `<input type="hidden" name="type" value="quote"><input type="hidden" name="category" value="${esc(cat.name)}">
     <div style="padding:18px 28px;border-bottom:1px solid rgba(255,255,255,.08);font:700 12px/1.2 'Chakra Petch',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff">Ask us for a part · ${esc(cat.name)}</div>`
