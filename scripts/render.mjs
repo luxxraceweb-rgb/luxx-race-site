@@ -3,7 +3,9 @@
 //   render({ cssV, jsV, buildDate }) → { files: { 'services/index.html': '…', … }, vercel: {…} }
 // Content lives in content/*.mjs, page templates are below, styles in src/site.css.
 import { site, PLATFORMS, HOME_SERVICES, SERVICES, GOALS, FAQ, REVIEWS, CATEGORIES, FORM_TYPES } from '../content/site.mjs';
-import { POSTS } from '../content/posts.mjs';
+import { POSTS as ORIGINAL_POSTS } from '../content/posts.mjs';
+import { GUIDES } from '../content/guides.mjs';
+const POSTS = [...ORIGINAL_POSTS, ...GUIDES];
 import { REDIRECTS } from '../content/redirects.mjs';
 
 let BUILD_DATE = new Date().toISOString().slice(0, 10);
@@ -510,7 +512,8 @@ add({
 
 // BLOG POSTS
 for (const p of posts) {
-  const more = posts.filter(x => x !== p);
+  const more = [...posts.filter(x => x !== p && x.tag === p.tag), ...posts.filter(x => x !== p && x.tag !== p.tag)].slice(0, 5);
+  const faq = p.faq || [];
   const path = `/blog/${p.slug}/`;
   add({
     path,
@@ -526,8 +529,9 @@ for (const p of posts) {
         '@type': 'BlogPosting', '@id': abs(path) + '#article', mainEntityOfPage: abs(path), url: abs(path),
         headline: p.title, description: p.excerpt, image: [abs(p.image.src), ...p.gallery.map(g => abs(g.src))],
         datePublished: p.published, dateModified: p.modified, author: { '@type': 'Organization', name: 'Luxx Race', url: abs('/') }, publisher: { '@id': BUSINESS_ID },
-        articleSection: p.tag, wordCount: p.body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length, inLanguage: 'en-US',
+        articleSection: p.tag, ...(p.keywords ? { keywords: p.keywords.join(', ') } : {}), wordCount: p.body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length, inLanguage: 'en-US',
       },
+      ...(faq.length ? [{ '@type': 'FAQPage', '@id': abs(path) + '#faq', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
     ],
     body: `<main id="main">
   <div style="position:relative;min-height:52vh;display:grid;align-items:end;overflow:hidden;background:#000">
@@ -542,6 +546,10 @@ for (const p of posts) {
   <div data-m="pad mainpad stack" style="max-width:860px;margin:0 auto;padding:48px 28px 96px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:48px">
     <article style="display:grid;gap:22px;align-content:start">
       <div class="prose">${p.body}</div>
+      ${faq.length ? `<section aria-labelledby="faq-h" style="display:grid;gap:0;padding-top:8px">
+        <h2 id="faq-h" style="margin:0 0 6px;font:700 24px/1.15 'Chakra Petch',sans-serif;text-transform:uppercase">Frequently asked questions</h2>
+        ${faq.map(f => `<details data-m="faq" style="padding:18px 0;border-top:1px solid rgba(255,255,255,.1)"><summary><h3 style="margin:0;font:700 16px/1.4 'Manrope',sans-serif">${esc(f.q)}</h3></summary><p style="margin:10px 0 0;font:400 15px/1.65 'Manrope',sans-serif;color:#9a98a6">${esc(f.a)}</p></details>`).join('\n        ')}
+      </section>` : ''}
       ${p.gallery.length ? `<div class="gallery">${p.gallery.map(g => `<a href="${g.src}"><img src="${g.src}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async"></a>`).join('')}</div>` : ''}
       <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)">
         <a href="/contact/?type=quote" style="display:inline-block;padding:14px 22px;background:var(--acc);color:#0a0a0d;font:700 12px/1 'Chakra Petch',sans-serif;letter-spacing:.14em;text-transform:uppercase">Get help with your car</a>
