@@ -365,8 +365,8 @@ const scrollCue = `<a href="#intro" class="scroll-cue" aria-label="Scroll down f
     </a>`;
 const introSection = `<section id="intro" class="intro2" aria-label="About Luxx Race">
     <img class="intro2-bg" src="/img/intro-zr1.webp" alt="" width="2000" height="1379" loading="lazy" decoding="async">
+    <div style="position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 45%,color-mix(in oklch,var(--acc) 22%,transparent),transparent 70%);pointer-events:none"></div>
     <div class="intro2-shade"></div>
-    <div style="position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,color-mix(in oklch,var(--acc) 22%,transparent),transparent 70%);pointer-events:none"></div>
     <div data-m="stack hero-grid" style="position:relative;max-width:1280px;width:100%;margin:0 auto;padding:88px 28px 80px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end">${HERO_COPY}
     </div>
   </section>`;
@@ -374,7 +374,7 @@ const heroVideo = `<video src="/video/hero-viper.mp4" poster="/video/hero-viper-
 
 for (const opt of [
   { id: 'b', mode: 'overlay', label: 'B: full-screen video', hero: `<section class="hero2 hero2-full">${heroVideo}<div class="hero2-shade"></div>${scrollCue}</section>` },
-  { id: 'c', mode: 'solid', label: 'C: whole video frame', hero: `<section class="hero2 hero2-frame">${heroVideo}${scrollCue}</section>` },
+  { id: 'c', mode: 'solid', label: 'C: whole video frame', hero: `<section class="hero2 hero2-frame">${heroVideo}<div class="hero2-shade"></div>${scrollCue}</section>` },
 ]) {
   const path = `/home-${opt.id}/`;
   add({

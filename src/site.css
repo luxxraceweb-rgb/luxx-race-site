@@ -221,18 +221,22 @@ html.scrolled .hdr2-overlay { padding-bottom: 0; background: rgba(8, 10, 20, .88
 .hdr2-cta { padding: 11px 16px; border: 1px solid var(--acc); color: #fff; font: 600 13px/1 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; transition: background .2s; }
 .hdr2-cta:hover { background: var(--acc); }
 
-.hero2 { position: relative; overflow: hidden; background: #000; }
+.hero2 { position: relative; overflow: hidden; background: #0a0a0d; }
 .hero2 video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .hero2-full { height: 100vh; height: 100svh; min-height: 520px; }
 .hero2-full video { position: absolute; inset: 0; }
-.hero2-shade { position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(180deg, transparent, rgba(10, 10, 13, .85)); pointer-events: none; }
+/* the video melts into the next section: the last pixels are exactly the page colour */
+.hero2-shade { position: absolute; inset: auto 0 -1px; height: 45%; background: linear-gradient(180deg, rgba(10, 10, 13, 0) 0%, rgba(10, 10, 13, .25) 30%, rgba(10, 10, 13, .6) 60%, rgba(10, 10, 13, .9) 85%, #0a0a0d 100%); pointer-events: none; }
+.hero2-frame .hero2-shade { height: 32%; }
 .hero2-frame { aspect-ratio: 16 / 9; max-height: calc(100svh - 78px); margin: 0 auto; width: 100%; }
 .intro2 { scroll-margin-top: 70px; position: relative; overflow: hidden; background: #0a0a0d; }
+/* options only: the scrolling bar loses its border lines and sits on the page colour */
+.intro2 + [data-m~="marquee"] { border-color: transparent !important; background: #0a0a0d !important; }
 .intro2-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; pointer-events: none; }
 /* same treatment as the old hero: dark at the edges so the copy reads, the car shows through the middle */
 .intro2-shade { position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(10, 10, 13, .9) 0%, rgba(10, 10, 13, .35) 30%, rgba(10, 10, 13, .45) 70%, rgba(10, 10, 13, .97) 100%),
+    linear-gradient(180deg, #0a0a0d 0%, rgba(10, 10, 13, .9) 8%, rgba(10, 10, 13, .6) 20%, rgba(10, 10, 13, .35) 36%, rgba(10, 10, 13, .45) 66%, rgba(10, 10, 13, .8) 86%, #0a0a0d 100%),
     linear-gradient(90deg, rgba(10, 10, 13, .82) 0%, rgba(10, 10, 13, .45) 55%, rgba(10, 10, 13, .3) 100%); }
 
 .scroll-cue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: grid; justify-items: center; gap: 4px; color: #fff; font: 600 10px/1 'JetBrains Mono', monospace; letter-spacing: .32em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
@@ -268,6 +272,6 @@ html.scrolled .hdr2-overlay { padding-bottom: 0; background: rgba(8, 10, 20, .88
   .scroll-cue { bottom: 16px; }
   .hero2-frame .scroll-cue { bottom: 8px; }
   .hero2-frame .scroll-cue span { display: none; }
-  .intro2-shade { background: linear-gradient(180deg, rgba(10, 10, 13, .92) 0%, rgba(10, 10, 13, .6) 35%, rgba(10, 10, 13, .75) 70%, rgba(10, 10, 13, .97) 100%); }
+  .intro2-shade { background: linear-gradient(180deg, #0a0a0d 0%, rgba(10, 10, 13, .6) 30%, rgba(10, 10, 13, .75) 70%, #0a0a0d 100%); }
   .intro2-bg { object-position: 30% 50%; }
 }
