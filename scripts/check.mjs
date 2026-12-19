@@ -4,7 +4,7 @@ import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { site } from '../content/site.mjs';
 import { OLD_URLS } from '../content/redirects.mjs';
-import { vercelConfig, withSlash } from './render.mjs';
+import { vercelConfig, withSlash, unlistedPaths } from './render.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'site');
@@ -24,6 +24,7 @@ const exists = p => {
 };
 const attr = (tag, name) => (tag.match(new RegExp(`\\s${name}="([^"]*)"`)) || [])[1];
 
+const UNLISTED = new Set(unlistedPaths());
 const titles = new Map(), descs = new Map();
 for (const f of html) {
   const rel = relative(OUT, f);
@@ -48,7 +49,7 @@ for (const f of html) {
   }
   const robots = (s.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || '';
   if (!site.allowIndexing && !robots.includes('noindex')) err(rel, 'indexing is off but page is indexable');
-  if (site.allowIndexing && !is404 && robots.includes('noindex')) err(rel, 'indexing is on but page is noindex');
+  if (site.allowIndexing && !is404 && !UNLISTED.has(url) && robots.includes('noindex')) err(rel, 'indexing is on but page is noindex');
 
   const h1s = (s.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) err(rel, `${h1s} <h1> elements`);
@@ -92,7 +93,7 @@ for (const l of locs) {
   if (!l.startsWith(site.origin)) err('sitemap.xml', `foreign URL ${l}`);
   else if (!exists(l.slice(site.origin.length))) err('sitemap.xml', `URL has no page: ${l}`);
 }
-for (const f of html) { const u = urlOf(f); if (!u.endsWith('404.html') && !locs.includes(site.origin + u)) err('sitemap.xml', `page missing from sitemap: ${u}`); }
+for (const f of html) { const u = urlOf(f); if (!u.endsWith('404.html') && !UNLISTED.has(u) && !locs.includes(site.origin + u)) err('sitemap.xml', `page missing from sitemap: ${u}`); }
 const robotsTxt = readFileSync(join(OUT, 'robots.txt'), 'utf8');
 if (site.allowIndexing !== !/Disallow: \/\n/.test(robotsTxt)) err('robots.txt', 'does not match allowIndexing');
 

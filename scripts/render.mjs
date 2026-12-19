@@ -380,7 +380,7 @@ for (const opt of [
     noindex: true,
     sitemap: false,
     title: `Homepage option ${opt.label} | Luxx Race`,
-    description: 'Draft homepage option for client review. Dallas, TX performance shop for Corvette, CTS-V, Camaro, Mustang, Viper and Pontiac builds and tuning.',
+    description: `Draft homepage option ${opt.id.toUpperCase()} (${opt.label.slice(3)}) for client review: original-style header, the Viper video, then the Luxx Race intro.`,
     preload: '<link rel="preload" as="image" href="/video/hero-viper-poster.jpg" fetchpriority="high">\n',
     headerHtml: headerClassic(path, opt.mode),
     schema: [],
@@ -672,6 +672,9 @@ add({
 
 return pages;
 }
+
+// Pages kept out of the sitemap on purpose (404, draft homepage options). check.mjs exempts them.
+export const unlistedPaths = () => buildPages().filter(p => p.sitemap === false || p.noindex).map(p => p.path);
 
 /* ---------------- render ---------------- */
 export function render({ cssV = 'dev', jsV = 'dev', buildDate } = {}) {
