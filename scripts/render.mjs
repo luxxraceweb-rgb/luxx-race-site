@@ -364,6 +364,8 @@ const scrollCue = `<a href="#intro" class="scroll-cue" aria-label="Scroll down f
       <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>`;
 const introSection = `<section id="intro" class="intro2" aria-label="About Luxx Race">
+    <img class="intro2-bg" src="/img/intro-zr1.webp" alt="" width="2000" height="1379" loading="lazy" decoding="async">
+    <div class="intro2-shade"></div>
     <div style="position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,color-mix(in oklch,var(--acc) 22%,transparent),transparent 70%);pointer-events:none"></div>
     <div data-m="stack hero-grid" style="position:relative;max-width:1280px;width:100%;margin:0 auto;padding:88px 28px 80px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end">${HERO_COPY}
     </div>
