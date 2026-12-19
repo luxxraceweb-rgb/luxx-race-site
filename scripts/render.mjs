@@ -236,9 +236,43 @@ const ctaBand = (h = 'Tell us your platform and your goal. We’ll map the path.
   </div>
 </section>`;
 
+const NAV_CLASSIC = [['Home', '/'], ['Performance Services', '/services/'], ['Shop', '/shop/'], ['Contact', '/contact/'], ['Blog', '/blog/']];
+// home = where Home + the logo go (the option pages point at themselves).
+function headerClassic({ path, home = '/', mode = 'overlay' }) {
+  const current = href => (href === '/' ? path === home : path.startsWith(href));
+  return `<header data-m="hdr2" class="hdr2 hdr2-${mode}">
+  <div data-m="header-row" class="hdr2-row">
+    <nav data-m="nav" id="site-nav" aria-label="Main" class="hdr2-nav">
+      ${NAV_CLASSIC.map(([name, href]) => `<a href="${href === '/' ? home : href}"${current(href) ? ' aria-current="page"' : ''}>${name}</a>`).join('\n      ')}
+    </nav>
+    <a href="${home}" class="hdr2-logo"><img src="/img/logo-wordmark.webp" alt="Luxx Race" width="934" height="121" fetchpriority="high"></a>
+    <div class="hdr2-right">
+      <a data-m="tel" href="${site.phoneHref}" aria-label="Call Luxx Race at ${site.phone}" class="hdr2-tel">${site.phone}</a>
+      <a data-m="hdr-cta" href="/contact/?type=quote" class="hdr2-cta">Get a quote</a>
+    </div>
+  </div>
+</header>`;
+}
+
+// Short interior page header (client, 2026-12-19): ZR1 photo + the homepage gradient.
+// Blog posts pass their own image.
+const ZR1 = { src: '/img/intro-zr1.webp', w: 2000, h: 1379, alt: '' };
+const pageHero = ({ crumbs: list, eyebrow, title, intro, meta, img = ZR1 }) => `<section class="phero">
+    <img class="phero-bg${img === ZR1 ? '' : ' phero-own'}" src="${img.src}" alt="${esc(img.alt)}" width="${img.w}" height="${img.h}" fetchpriority="high" decoding="async">
+    <div class="phero-glow"></div>
+    <div class="phero-shade"></div>
+    <div class="phero-in" data-m="pad">
+      ${list ? crumbBar(list) : ''}
+      ${meta || (eyebrow ? `<div style="${S.eyebrow}">${eyebrow}</div>` : '')}
+      <h1 class="phero-h1">${title}</h1>
+      ${intro ? `<p class="phero-p">${intro}</p>` : ''}
+    </div>
+  </section>`;
+
 function buildPages() {
 const pages = [];
-const add = p => pages.push(p);
+// Every page except the live homepage uses the original-style header (client, 2026-12-19).
+const add = p => pages.push(p.path === '/' || p.headerHtml ? p : { ...p, headerHtml: headerClassic({ path: p.path }) });
 
 const HERO_COPY = `<div>
         <div style="display:flex;align-items:center;gap:12px;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:22px"><span style="width:36px;height:1px;background:var(--acc)"></span>Luxx Race · Dallas, TX</div>
@@ -344,21 +378,6 @@ add({
 // HOMEPAGE OPTIONS (client review, 2026-12-18). Unlinked, noindex, not in the sitemap.
 // Both use the original luxxrace.com header layout: nav on the left, the wordmark in the
 // middle, call + quote on the right. Home and the logo point back to the option itself.
-const NAV_CLASSIC = [['Home', null], ['Performance Services', '/services/'], ['Shop', '/shop/'], ['Contact', '/contact/'], ['Blog', '/blog/']];
-function headerClassic(self, mode) {
-  return `<header data-m="hdr2" class="hdr2 hdr2-${mode}">
-  <div data-m="header-row" class="hdr2-row">
-    <nav data-m="nav" id="site-nav" aria-label="Main" class="hdr2-nav">
-      ${NAV_CLASSIC.map(([name, href]) => `<a href="${href || self}"${href ? '' : ' aria-current="page"'}>${name}</a>`).join('\n      ')}
-    </nav>
-    <a href="${self}" class="hdr2-logo"><img src="/img/logo-wordmark.webp" alt="Luxx Race" width="934" height="121" fetchpriority="high"></a>
-    <div class="hdr2-right">
-      <a data-m="tel" href="${site.phoneHref}" aria-label="Call Luxx Race at ${site.phone}" class="hdr2-tel">${site.phone}</a>
-      <a data-m="hdr-cta" href="/contact/?type=quote" class="hdr2-cta">Get a quote</a>
-    </div>
-  </div>
-</header>`;
-}
 const scrollCue = `<a href="#intro" class="scroll-cue" aria-label="Scroll down for more">
       <span>Scroll</span>
       <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -384,7 +403,7 @@ for (const opt of [
     title: `Homepage option ${opt.label} | Luxx Race`,
     description: `Draft homepage option ${opt.id.toUpperCase()} (${opt.label.slice(3)}) for client review: original-style header, the Viper video, then the Luxx Race intro.`,
     preload: '<link rel="preload" as="image" href="/video/hero-viper-poster.jpg" fetchpriority="high">\n',
-    headerHtml: headerClassic(path, opt.mode),
+    headerHtml: headerClassic({ path, home: path, mode: opt.mode }),
     schema: [],
     body: `<main id="main">
   ${opt.hero}
@@ -405,11 +424,9 @@ add({
     { '@type': 'FAQPage', '@id': abs('/services/#faq'), mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     { '@type': 'ItemList', '@id': abs('/services/#services'), name: 'Performance services', itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: s.title, description: s.desc, provider: { '@id': BUSINESS_ID }, areaServed: { '@type': 'City', name: 'Dallas' } } })) },
   ],
-  body: `<main id="main" data-m="pad mainpad" style="${S.main};padding:72px 28px 96px">
-  ${crumbBar([['Home', '/'], ['Services', '/services/']])}
-  <div style="${S.eyebrow}">Performance services</div>
-  <h1 style="margin:0 0 16px;font:700 clamp(36px,5.4vw,68px)/.98 'Chakra Petch',sans-serif;text-transform:uppercase">Diagnose first.<br>Then build.</h1>
-  <p style="margin:0 0 56px;max-width:560px;font:400 16px/1.65 'Manrope',sans-serif;color:#9a98a6">Performance modifications built for power, reliability, and real-world results. Most builds are custom—based on your platform, current setup, and goals—so we provide a clear plan and recommendations after an initial evaluation.</p>
+  body: `<main id="main">
+  ${pageHero({ crumbs: [['Home', '/'], ['Services', '/services/']], eyebrow: 'Performance services', title: 'Diagnose first.<br>Then build.', intro: `Performance modifications built for power, reliability, and real-world results. Most builds are custom—based on your platform, current setup, and goals—so we provide a clear plan and recommendations after an initial evaluation.` })}
+  <div data-m="pad mainpad" style="${S.main};padding:56px 28px 96px">
   <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">
     ${SERVICES.map(s => `<li style="padding:28px;${S.card};display:grid;gap:16px;align-content:start">
       <div style="display:flex;justify-content:space-between"><span style="font:600 11px/1 'JetBrains Mono',monospace;color:var(--acc);letter-spacing:.1em">${s.code}</span><span style="font:600 10px/1 'JetBrains Mono',monospace;color:#5f5d6b;letter-spacing:.1em;text-transform:uppercase">${esc(s.lead)}</span></div>
@@ -450,6 +467,7 @@ add({
     <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a href="/contact/?type=quote" style="${S.btn}">Request a quote</a><a href="${site.phoneHref}" style="${S.tel}" data-hover="ghost">Call ${site.phoneDashed}</a></div>
     <p style="margin:24px 0 0;font:400 12px/1.6 'JetBrains Mono',monospace;color:#5f5d6b">Services vary by platform, year, and vehicle condition. Supporting modifications may be required. Final recommendations are made after evaluation.</p>
   </section>
+</div>
 </main>`,
 });
 
@@ -463,17 +481,15 @@ add({
     crumbs([['Home', '/'], ['Shop', '/shop/']]),
     { '@type': 'ItemList', name: 'Part categories', itemListElement: CATEGORIES.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: abs(`/shop/${c.id}/`) })) },
   ],
-  body: `<main id="main" data-m="pad mainpad" style="${S.main};padding:56px 28px 96px">
-  ${crumbBar([['Home', '/'], ['Shop', '/shop/']])}
-  <div data-m="stack" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:40px">
-    <div><div style="${S.eyebrow}">Shop</div><h1 style="margin:0;font:700 clamp(32px,4.6vw,56px)/1 'Chakra Petch',sans-serif;text-transform:uppercase">Parts, sourced<br>and fitted right.</h1></div>
-    <p style="margin:0;font:400 15px/1.65 'Manrope',sans-serif;color:#9a98a6">Our online store is on the way. Until then, pick a category and tell us what you need—we’ll check fitment for your car and quote it, parts only or installed, within one business day.</p>
-  </div>
+  body: `<main id="main">
+  ${pageHero({ crumbs: [['Home', '/'], ['Shop', '/shop/']], eyebrow: 'Shop', title: 'Parts, sourced<br>and fitted right.', intro: `Our online store is on the way. Until then, pick a category and tell us what you need—we’ll check fitment for your car and quote it, parts only or installed, within one business day.` })}
+  <div data-m="pad mainpad" style="${S.main};padding:48px 28px 96px">
   ${catTiles(false)}
   <div style="margin-top:40px;padding:24px;${S.card};display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
     <p style="margin:0;font:400 14px/1.6 'Manrope',sans-serif;color:#c9c7d3">Not sure what fits? Ask for a fitment check—we reply within one business day.</p>
     <a href="/contact/?type=quote" style="${S.btn}">Ask about a part</a>
   </div>
+</div>
 </main>`,
 });
 
@@ -489,12 +505,11 @@ for (const c of CATEGORIES) {
       webpage({ path: `/shop/${c.id}/`, title: c.name, description: c.intro }, 'CollectionPage'),
       crumbs([['Home', '/'], ['Shop', '/shop/'], [c.name, `/shop/${c.id}/`]]),
     ],
-    body: `<main id="main" data-m="pad mainpad" style="${S.main};padding:56px 28px 96px">
-  ${crumbBar([['Home', '/'], ['Shop', '/shop/'], [c.name, `/shop/${c.id}/`]])}
+    body: `<main id="main">
+  ${pageHero({ crumbs: [['Home', '/'], ['Shop', '/shop/'], [c.name, `/shop/${c.id}/`]], eyebrow: 'Shop · Parts', title: esc(c.name), intro: esc(c.intro) })}
+  <div data-m="pad mainpad" style="${S.main};padding:48px 28px 96px">
   <div data-m="stack" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:start">
     <div style="display:grid;gap:24px;align-content:start">
-      <div><div style="${S.eyebrow}">Shop · Parts</div><h1 style="margin:0;font:700 clamp(32px,4.6vw,56px)/1 'Chakra Petch',sans-serif;text-transform:uppercase">${esc(c.name)}</h1></div>
-      <p style="margin:0;font:400 16px/1.65 'Manrope',sans-serif;color:#c9c7d3">${esc(c.intro)}</p>
       <img src="${catImg(c.id)}" alt="${esc(c.name)} parts" width="${w}" height="${h}" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid rgba(255,255,255,.08);background:#000">
       <p style="margin:0;font:400 13px/1.6 'Manrope',sans-serif;color:#9a98a6">Online ordering is coming soon. Every part is fitment-checked for your platform, and we can install and tune it in the shop.</p>
     </div>
@@ -504,6 +519,7 @@ for (const c of CATEGORIES) {
     <h2 id="h-more" style="margin:0 0 20px;${S.mono10};font-size:11px;color:#9a98a6">Other categories</h2>
     <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px">${others.map(o => `<li><a href="/shop/${o.id}/" data-hover="ghost" style="display:inline-block;padding:10px 14px;border:1px solid rgba(255,255,255,.12);color:#c9c7d3;font:600 11px/1 'Chakra Petch',sans-serif;letter-spacing:.12em;text-transform:uppercase">${esc(o.name)}</a></li>`).join('')}</ul>
   </section>
+</div>
 </main>`,
   });
 }
@@ -516,12 +532,11 @@ add({
   title: 'Contact Luxx Race | Request a Quote or Book a Consultation — Dallas, TX',
   description: 'Call (214) 305-6153 or send a quote request. Luxx Race, 17811 Davenport Rd., Dallas, TX 75252. Open Monday–Friday 11 AM–6 PM, Saturday by appointment.',
   schema: [webpage({ path: '/contact/', title: 'Contact', description: 'Contact Luxx Race.' }, 'ContactPage'), crumbs([['Home', '/'], ['Contact', '/contact/']])],
-  body: `<main id="main" data-m="pad mainpad" style="${S.main};padding:64px 28px 96px">
-  ${crumbBar([['Home', '/'], ['Contact', '/contact/']])}
+  body: `<main id="main">
+  ${pageHero({ crumbs: [['Home', '/'], ['Contact', '/contact/']], eyebrow: 'Contact', title: 'Start your build.', intro: `Call or e-mail us today to receive an estimate on your build! We tailor every job around the customer’s specific goals and budget. Every form submission lands directly in our shop inbox, and you’ll hear back within one business day.` })}
+  <div data-m="pad mainpad" style="${S.main};padding:48px 28px 96px">
   <div data-m="stack" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px">
   <div style="display:grid;gap:28px;align-content:start">
-    <div><div style="${S.eyebrow}">Contact</div><h1 style="margin:0;font:700 clamp(36px,5vw,64px)/.98 'Chakra Petch',sans-serif;text-transform:uppercase">Start your build.</h1></div>
-    <p style="margin:0;font:400 15px/1.65 'Manrope',sans-serif;color:#9a98a6">Call or e-mail us today to receive an estimate on your build! We tailor every job around the customer’s specific goals and budget. Every form submission lands directly in our shop inbox, and you’ll hear back within one business day.</p>
     <dl style="margin:0;display:grid;gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)">
       ${[
         ['Phone', `<a href="${site.phoneHref}" style="color:#fff;font:600 14px/1 'JetBrains Mono',monospace">${site.phone}</a>`],
@@ -534,6 +549,7 @@ add({
   </div>
   ${leadForm({ idp: 'cf' })}
   </div>
+</div>
 </main>`,
 });
 
@@ -548,9 +564,9 @@ add({
     crumbs([['Home', '/'], ['Blog', '/blog/']]),
     { '@type': 'Blog', '@id': abs('/blog/#blog'), name: 'Luxx Race shop journal', url: abs('/blog/'), publisher: { '@id': BUSINESS_ID }, blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: abs(`/blog/${p.slug}/`), datePublished: p.published })) },
   ],
-  body: `<main id="main" data-m="pad mainpad" style="${S.main};padding:64px 28px 96px">
-  ${crumbBar([['Home', '/'], ['Blog', '/blog/']])}
-  <div style="margin-bottom:40px"><div style="${S.eyebrow}">Shop journal</div><h1 style="margin:0;font:700 clamp(36px,5vw,64px)/.98 'Chakra Petch',sans-serif;text-transform:uppercase">Builds, tech tips<br>&amp; shop news.</h1></div>
+  body: `<main id="main">
+  ${pageHero({ crumbs: [['Home', '/'], ['Blog', '/blog/']], eyebrow: 'Shop journal', title: 'Builds, tech tips<br>&amp; shop news.' })}
+  <div data-m="pad mainpad" style="${S.main};padding:48px 28px 96px">
   <article data-hover="card" style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));${S.card};margin-bottom:16px">
     <img src="${feat.image.src}" alt="${esc(feat.image.alt)}" width="${feat.image.w}" height="${feat.image.h}" decoding="async" fetchpriority="high" style="display:block;width:100%;height:100%;min-height:320px;object-fit:cover;opacity:.85;background:#000">
     <div style="padding:36px;display:grid;gap:16px;align-content:center">
@@ -563,6 +579,7 @@ add({
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
     ${rest.map(b => postCard(b)).join('\n    ')}
   </div>
+</div>
 </main>`,
 });
 
@@ -590,15 +607,7 @@ for (const p of posts) {
       ...(faq.length ? [{ '@type': 'FAQPage', '@id': abs(path) + '#faq', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
     ],
     body: `<main id="main">
-  <div style="position:relative;min-height:52vh;display:grid;align-items:end;overflow:hidden;background:#000">
-    <img src="${p.image.src}" alt="${esc(p.image.alt)}" width="${p.image.w}" height="${p.image.h}" fetchpriority="high" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6">
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,13,.2),rgba(10,10,13,.97))"></div>
-    <div style="position:relative;max-width:860px;width:100%;margin:0 auto;padding:80px 28px 48px;display:grid;gap:18px" data-m="pad">
-      ${crumbBar([['Home', '/'], ['Blog', '/blog/'], [p.title, path]])}
-      <div style="display:flex;gap:14px;${S.mono10};color:var(--acc)"><span>${esc(p.tag)}</span><span style="color:#9a98a6"><time datetime="${p.published}">${fmtDate(p.published)}</time> · ${readMins(p.body)} min read</span></div>
-      <h1 style="margin:0;font:700 clamp(32px,5vw,60px)/1 'Chakra Petch',sans-serif;text-transform:uppercase;text-wrap:balance">${esc(p.title)}</h1>
-    </div>
-  </div>
+  ${pageHero({ crumbs: [['Home', '/'], ['Blog', '/blog/'], [p.title, path]], title: esc(p.title), img: p.image, meta: `<div style="display:flex;gap:14px;${S.mono10};color:var(--acc);margin-bottom:14px"><span>${esc(p.tag)}</span><span style="color:#c9c7d3"><time datetime="${p.published}">${fmtDate(p.published)}</time> · ${readMins(p.body)} min read</span></div>` })}
   <div data-m="pad mainpad stack" style="max-width:860px;margin:0 auto;padding:48px 28px 96px;display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:48px">
     <article style="display:grid;gap:22px;align-content:start">
       <div class="prose">${p.body}</div>
@@ -632,10 +641,9 @@ add({
   title: 'Privacy Policy | Luxx Race',
   description: 'How the Luxx Race website handles the information you send through its forms, and how to ask us to delete it. We do not sell personal information.',
   schema: [webpage({ path: '/privacy/', title: 'Privacy policy', description: 'Luxx Race privacy policy.' }), crumbs([['Home', '/'], ['Privacy', '/privacy/']])],
-  body: `<main id="main" data-m="pad mainpad" class="legal" style="max-width:820px;width:100%;margin:0 auto;padding:64px 28px 96px">
-  ${crumbBar([['Home', '/'], ['Privacy', '/privacy/']])}
-  <div style="${S.eyebrow}">Legal</div>
-  <h1 style="margin:0 0 12px;font:700 clamp(32px,4.6vw,52px)/1 'Chakra Petch',sans-serif;text-transform:uppercase">Privacy policy</h1>
+  body: `<main id="main">
+  ${pageHero({ crumbs: [['Home', '/'], ['Privacy', '/privacy/']], eyebrow: 'Legal', title: 'Privacy policy' })}
+  <div data-m="pad mainpad" class="legal" style="max-width:820px;width:100%;margin:0 auto;padding:40px 28px 96px">
   <p style="font:400 12px/1.6 'JetBrains Mono',monospace;color:#5f5d6b">Last updated ${fmtDate(BUILD_DATE + 'T12:00:00Z')}</p>
   <p>This policy explains what information the Luxx Race website (luxxrace.com) collects and what we do with it.</p>
   <h2>What we collect</h2>
@@ -653,6 +661,7 @@ add({
   <p>We do not sell or share personal information as those terms are defined under California law (CCPA/CPRA). If you would still like to register an opt-out request, contact us using the details above and we will confirm it.</p>
   <h2>Contact</h2>
   <p>Luxx Race · ${esc(a.street)}, ${a.city}, ${a.region} ${a.zip} · <a href="mailto:${site.email}">${site.email}</a></p>
+</div>
 </main>`,
 });
 
@@ -664,11 +673,11 @@ add({
   sitemap: false,
   title: 'Page not found | Luxx Race',
   description: 'That page does not exist on luxxrace.com.',
-  body: `<main id="main" data-m="pad mainpad" style="${S.main};padding:96px 28px 120px;display:grid;gap:22px;justify-items:start">
-  <div style="${S.eyebrow}">404</div>
-  <h1 style="margin:0;font:700 clamp(36px,5.4vw,68px)/.98 'Chakra Petch',sans-serif;text-transform:uppercase">Wrong turn.</h1>
-  <p style="margin:0;max-width:520px;font:400 16px/1.65 'Manrope',sans-serif;color:#9a98a6">That page isn’t here. Try one of these instead, or call us at <a href="${site.phoneHref}">${site.phone}</a>.</p>
+  body: `<main id="main">
+  ${pageHero({ eyebrow: '404', title: 'Wrong turn.', intro: `That page isn’t here. Try one of these instead, or call us at <a href="${site.phoneHref}">${site.phone}</a>.` })}
+  <div data-m="pad mainpad" style="${S.main};padding:40px 28px 120px;display:grid;gap:22px;justify-items:start">
   <div style="display:flex;flex-wrap:wrap;gap:12px"><a href="/" style="${S.btn}">Home</a><a href="/services/" style="${S.btnSm}" data-hover="ghost">Services</a><a href="/shop/" style="${S.btnSm}" data-hover="ghost">Shop</a><a href="/contact/" style="${S.btnSm}" data-hover="ghost">Contact</a></div>
+</div>
 </main>`,
 });
 
