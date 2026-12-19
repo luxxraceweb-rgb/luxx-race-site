@@ -204,3 +204,62 @@ form:has(input[name="type"][value="consult"]:checked) [data-consult] { display: 
   [data-m~="header-row"] { padding-left: 14px !important; padding-right: 14px !important; }
   [data-m~="hero-grid"] h1 { font-size: 38px !important; }
 }
+
+/* ---------- homepage options B/C: original-style header + video hero ---------- */
+.hdr2 { z-index: 20; color: #fff; }
+.hdr2-overlay { position: fixed; top: 0; left: 0; right: 0; padding-bottom: 28px; background: linear-gradient(180deg, rgba(5, 8, 20, .88) 0%, rgba(5, 8, 20, .55) 55%, rgba(5, 8, 20, 0) 100%); transition: background .3s, backdrop-filter .3s; }
+html.scrolled .hdr2-overlay { padding-bottom: 0; background: rgba(8, 10, 20, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.hdr2-solid { position: sticky; top: 0; background: #05070f; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.hdr2-row { max-width: 1600px; margin: 0 auto; padding: 18px 40px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px; }
+.hdr2-nav { display: flex; flex-wrap: wrap; gap: 8px 26px; font: 500 15px/1.2 'Manrope', sans-serif; }
+.hdr2-nav a { color: #fff; padding: 4px 0; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .25s; }
+.hdr2-nav a:hover, .hdr2-nav a[aria-current] { background-size: 100% 1px; }
+.hdr2-logo { display: block; justify-self: center; }
+.hdr2-logo img { display: block; height: clamp(26px, 2.6vw, 42px); width: auto; }
+.hdr2-right { justify-self: end; display: flex; align-items: center; gap: 22px; white-space: nowrap; }
+.hdr2-tel { font: 500 15px/1 'Manrope', sans-serif; color: #fff; }
+.hdr2-cta { padding: 11px 16px; border: 1px solid var(--acc); color: #fff; font: 600 13px/1 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; transition: background .2s; }
+.hdr2-cta:hover { background: var(--acc); }
+
+.hero2 { position: relative; overflow: hidden; background: #000; }
+.hero2 video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero2-full { height: 100vh; height: 100svh; min-height: 520px; }
+.hero2-full video { position: absolute; inset: 0; }
+.hero2-shade { position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(180deg, transparent, rgba(10, 10, 13, .85)); pointer-events: none; }
+.hero2-frame { aspect-ratio: 16 / 9; max-height: calc(100svh - 78px); margin: 0 auto; width: 100%; }
+.intro2 { scroll-margin-top: 70px; position: relative; overflow: hidden; background: #0a0a0d; }
+
+.scroll-cue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: grid; justify-items: center; gap: 4px; color: #fff; font: 600 10px/1 'JetBrains Mono', monospace; letter-spacing: .32em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+.scroll-cue span { padding-left: .32em; opacity: .85; }
+.scroll-cue svg { animation: cue-bob 1.8s ease-in-out infinite; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .6)); }
+.scroll-cue svg path { stroke: var(--acc); }
+.scroll-cue:hover svg path { stroke: #fff; }
+@keyframes cue-bob { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(9px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue svg { animation: none; } }
+
+@media (max-width: 1100px) {
+  .hdr2-row { padding: 16px 24px; gap: 18px; }
+  .hdr2-nav { gap: 6px 18px; font-size: 14px; }
+  .hdr2-tel { display: none; }
+}
+@media (max-width: 900px) {
+  /* nav goes to the hamburger; logo left, actions right */
+  .hdr2-row { display: flex !important; flex-wrap: wrap; justify-content: space-between; }
+  .hdr2-logo { order: 1; }
+  .hdr2-right { order: 2; }
+  .hdr2-nav { order: 3; }
+  .hdr2-tel { display: inline-flex; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .hdr2-nav { width: 100%; justify-content: center; }
+}
+@media (max-width: 640px) {
+  .hdr2-logo img { height: 20px; }
+  .hdr2-overlay { padding-bottom: 0; background: rgba(8, 10, 20, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  html[data-menu="open"] .hdr2-overlay { background: rgba(8, 10, 20, .97); }
+  html[data-menu="open"] .hdr2-nav { font-family: 'Manrope', sans-serif; letter-spacing: .04em !important; }
+  .hero2-full { height: 78svh; min-height: 420px; }
+  .scroll-cue { bottom: 16px; }
+  .hero2-frame .scroll-cue { bottom: 8px; }
+  .hero2-frame .scroll-cue span { display: none; }
+}

@@ -151,7 +151,7 @@ ${ga}<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div style="min-height:100vh;display:flex;flex-direction:column">
-${header(p.path)}
+${p.headerHtml || header(p.path)}
 ${p.body}
 ${footer()}
 </div>
@@ -240,21 +240,7 @@ function buildPages() {
 const pages = [];
 const add = p => pages.push(p);
 
-// HOME
-add({
-  path: '/',
-  title: 'Luxx Race | Performance Shop in Dallas, TX — Engine Builds, Boost & Tuning',
-  ogTitle: 'Luxx Race — Precision-built performance, without compromise',
-  description: 'Dallas, TX performance shop for Corvette, CTS-V, Camaro, Mustang, Viper and Pontiac: engine builds, superchargers and turbos, fuel systems and dyno tuning. Call (214) 305-6153.',
-  preload: '<link rel="preload" as="image" href="/video/hero-viper-poster.jpg" fetchpriority="high">\n',
-  schema: [],
-  body: `<main id="main">
-  <section style="position:relative;min-height:88vh;display:grid;align-items:end;overflow:hidden;background:#000">
-    <video src="/video/hero-viper.mp4" poster="/video/hero-viper-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.78"></video>
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,13,.2) 0%,rgba(10,10,13,.1) 40%,rgba(10,10,13,.95) 100%)"></div>
-    <div style="position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 80%,color-mix(in oklch,var(--acc) 28%,transparent),transparent 70%)"></div>
-    <div data-m="stack hero-grid" style="position:relative;max-width:1280px;width:100%;margin:0 auto;padding:120px 28px 72px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end">
-      <div>
+const HERO_COPY = `<div>
         <div style="display:flex;align-items:center;gap:12px;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:22px"><span style="width:36px;height:1px;background:var(--acc)"></span>Luxx Race · Dallas, TX</div>
         <h1 style="margin:0;font:700 clamp(40px,6.4vw,88px)/.95 'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:-.015em;text-wrap:balance">Precision-built<br>performance.<br><span style="color:var(--acc)">Without compromise.</span></h1>
         <p style="margin:26px 0 0;max-width:540px;font:400 17px/1.6 'Manrope',sans-serif;color:#c9c7d3">High-performance automotive modifications &amp; custom builds, specializing in Corvettes, Camaros, CTS-Vs, Mustangs, Vipers, and modern performance platforms. Clean work. Real data. No shortcuts.</p>
@@ -268,11 +254,9 @@ add({
         <div data-m="stars" tabindex="0" aria-describedby="lx-quotes" style="position:relative;cursor:pointer;padding:22px 20px;border-right:1px solid rgba(255,255,255,.1);display:grid;gap:10px;align-content:start"><div data-m="quote-pop" id="lx-quotes" role="tooltip"><div style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--acc);margin-bottom:12px">★★★★★ CUSTOMER REVIEWS</div><div data-m="quote-rot">${REVIEWS.map(r => `<p style="margin:0">“${esc(r)}”</p>`).join('')}</div></div><div style="font:700 34px/1 'Chakra Petch',sans-serif">5<span style="color:var(--acc)">★</span></div><div style="font:700 13px/1.3 'Manrope',sans-serif">Reputation you can verify</div><div style="font:400 12px/1.5 'Manrope',sans-serif;color:#9a98a6">Trusted by enthusiasts who expect things done right.</div><div data-m="stars-hint" style="font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--acc);text-transform:uppercase">Read reviews ↗</div></div>
         <div style="padding:22px 20px;display:grid;gap:10px;align-content:start"><div style="font:700 34px/1 'Chakra Petch',sans-serif">72<span style="color:var(--acc)">hr</span></div><div style="font:700 13px/1.3 'Manrope',sans-serif">Fast scheduling on many installs</div><div style="font:400 12px/1.5 'Manrope',sans-serif;color:#9a98a6">Job-dependent—expectations set clearly.</div></div>
       </div>
-      <ul style="grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font:500 13px/1 'Manrope',sans-serif;color:#c9c7d3"><li><span style="color:var(--acc)">✓</span> Build photos &amp; updates</li><li><span style="color:var(--acc)">✓</span> Honest recommendations</li><li><span style="color:var(--acc)">✓</span> Consistent results</li></ul>
-    </div>
-  </section>
+      <ul style="grid-column:1/-1;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font:500 13px/1 'Manrope',sans-serif;color:#c9c7d3"><li><span style="color:var(--acc)">✓</span> Build photos &amp; updates</li><li><span style="color:var(--acc)">✓</span> Honest recommendations</li><li><span style="color:var(--acc)">✓</span> Consistent results</li></ul>`;
 
-  <div data-m="marquee" aria-hidden="true" style="overflow:hidden;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:#0e0e12">
+const HOME_REST = `<div data-m="marquee" aria-hidden="true" style="overflow:hidden;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:#0e0e12">
     <div data-m="marquee-track" style="display:flex;width:max-content;font:600 12px/1 'Chakra Petch',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9a98a6;white-space:nowrap">
       ${[0, 1].map(() => `<div style="display:flex;flex-shrink:0;gap:40px;padding:14px 40px 14px 0">${['Engine builds', 'Forced induction', 'Dyno tuning', 'Fuel systems', 'Cam &amp; valvetrain', 'Cooling &amp; reliability', 'Suspension', 'Exhaust'].map(x => `<span>${x}</span><span style="color:var(--acc)">◆</span>`).join('')}</div>`).join('\n      ')}
     </div>
@@ -334,9 +318,79 @@ add({
     </div>
   </section>
 
-  ${ctaBand()}
+  ${ctaBand()}`;
+
+// HOME
+add({
+  path: '/',
+  title: 'Luxx Race | Performance Shop in Dallas, TX — Engine Builds, Boost & Tuning',
+  ogTitle: 'Luxx Race — Precision-built performance, without compromise',
+  description: 'Dallas, TX performance shop for Corvette, CTS-V, Camaro, Mustang, Viper and Pontiac: engine builds, superchargers and turbos, fuel systems and dyno tuning. Call (214) 305-6153.',
+  preload: '<link rel="preload" as="image" href="/video/hero-viper-poster.jpg" fetchpriority="high">\n',
+  schema: [],
+  body: `<main id="main">
+  <section style="position:relative;min-height:88vh;display:grid;align-items:end;overflow:hidden;background:#000">
+    <video src="/video/hero-viper.mp4" poster="/video/hero-viper-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.78"></video>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,13,.2) 0%,rgba(10,10,13,.1) 40%,rgba(10,10,13,.95) 100%)"></div>
+    <div style="position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 80%,color-mix(in oklch,var(--acc) 28%,transparent),transparent 70%)"></div>
+    <div data-m="stack hero-grid" style="position:relative;max-width:1280px;width:100%;margin:0 auto;padding:120px 28px 72px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end">${HERO_COPY}
+    </div>
+  </section>
+
+  ${HOME_REST}
 </main>`,
 });
+
+// HOMEPAGE OPTIONS (client review, 2026-12-18). Unlinked, noindex, not in the sitemap.
+// Both use the original luxxrace.com header layout: nav on the left, the wordmark in the
+// middle, call + quote on the right. Home and the logo point back to the option itself.
+const NAV_CLASSIC = [['Home', null], ['Performance Services', '/services/'], ['Shop', '/shop/'], ['Contact', '/contact/'], ['Blog', '/blog/']];
+function headerClassic(self, mode) {
+  return `<header data-m="hdr2" class="hdr2 hdr2-${mode}">
+  <div data-m="header-row" class="hdr2-row">
+    <nav data-m="nav" id="site-nav" aria-label="Main" class="hdr2-nav">
+      ${NAV_CLASSIC.map(([name, href]) => `<a href="${href || self}"${href ? '' : ' aria-current="page"'}>${name}</a>`).join('\n      ')}
+    </nav>
+    <a href="${self}" class="hdr2-logo"><img src="/img/logo-wordmark.webp" alt="Luxx Race" width="934" height="121" fetchpriority="high"></a>
+    <div class="hdr2-right">
+      <a data-m="tel" href="${site.phoneHref}" aria-label="Call Luxx Race at ${site.phone}" class="hdr2-tel">${site.phone}</a>
+      <a data-m="hdr-cta" href="/contact/?type=quote" class="hdr2-cta">Get a quote</a>
+    </div>
+  </div>
+</header>`;
+}
+const scrollCue = `<a href="#intro" class="scroll-cue" aria-label="Scroll down for more">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>`;
+const introSection = `<section id="intro" class="intro2" aria-label="About Luxx Race">
+    <div style="position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 30%,color-mix(in oklch,var(--acc) 22%,transparent),transparent 70%);pointer-events:none"></div>
+    <div data-m="stack hero-grid" style="position:relative;max-width:1280px;width:100%;margin:0 auto;padding:88px 28px 80px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end">${HERO_COPY}
+    </div>
+  </section>`;
+const heroVideo = `<video src="/video/hero-viper.mp4" poster="/video/hero-viper-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`;
+
+for (const opt of [
+  { id: 'b', mode: 'overlay', label: 'B: full-screen video', hero: `<section class="hero2 hero2-full">${heroVideo}<div class="hero2-shade"></div>${scrollCue}</section>` },
+  { id: 'c', mode: 'solid', label: 'C: whole video frame', hero: `<section class="hero2 hero2-frame">${heroVideo}${scrollCue}</section>` },
+]) {
+  const path = `/home-${opt.id}/`;
+  add({
+    path,
+    noindex: true,
+    sitemap: false,
+    title: `Homepage option ${opt.label} | Luxx Race`,
+    description: 'Draft homepage option for client review. Dallas, TX performance shop for Corvette, CTS-V, Camaro, Mustang, Viper and Pontiac builds and tuning.',
+    preload: '<link rel="preload" as="image" href="/video/hero-viper-poster.jpg" fetchpriority="high">\n',
+    headerHtml: headerClassic(path, opt.mode),
+    schema: [],
+    body: `<main id="main">
+  ${opt.hero}
+  ${introSection}
+  ${HOME_REST}
+</main>`,
+  });
+}
 
 // SERVICES
 add({

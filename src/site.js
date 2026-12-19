@@ -35,6 +35,13 @@
     document.body.append(scrim);
   }
 
+  /* ---------- 3. homepage options: header turns solid once the page scrolls ---------- */
+  if (document.querySelector('.hdr2-overlay')) {
+    const onScroll = () => root.classList.toggle('scrolled', scrollY > 40);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   /* ---------- 2. forms ---------- */
   const track = (name, props) => {
     try { window.va && window.va('event', { name, data: props }); } catch (e) {}
