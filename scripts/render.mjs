@@ -271,8 +271,8 @@ const pageHero = ({ crumbs: list, eyebrow, title, intro, meta, img = ZR1 }) => `
 
 function buildPages() {
 const pages = [];
-// Every page except the live homepage uses the original-style header (client, 2026-12-19).
-const add = p => pages.push(p.path === '/' || p.headerHtml ? p : { ...p, headerHtml: headerClassic({ path: p.path }) });
+// Every page uses the original-style header unless it brings its own (client, 2026-12-19).
+const add = p => pages.push(p.headerHtml ? p : { ...p, headerHtml: headerClassic({ path: p.path }) });
 
 const HERO_COPY = `<div>
         <div style="display:flex;align-items:center;gap:12px;font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:22px"><span style="width:36px;height:1px;background:var(--acc)"></span>Luxx Race · Dallas, TX</div>
@@ -354,13 +354,50 @@ const HOME_REST = `<div data-m="marquee" aria-hidden="true" style="overflow:hidd
 
   ${ctaBand()}`;
 
-// HOME
+// HOME = option B, picked by the client 2026-12-22: full-screen video under the
+// original-style header, then the intro on the ZR1 photo.
+const scrollCue = `<a href="#intro" class="scroll-cue" aria-label="Scroll down for more">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>`;
+const introSection = `<section id="intro" class="intro2" aria-label="About Luxx Race">
+    <img class="intro2-bg" src="/img/intro-zr1.webp" alt="" width="2000" height="1379" loading="lazy" decoding="async">
+    <div style="position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 45%,color-mix(in oklch,var(--acc) 22%,transparent),transparent 70%);pointer-events:none"></div>
+    <div class="intro2-shade"></div>
+    <div data-m="stack hero-grid" style="position:relative;max-width:1280px;width:100%;margin:0 auto;padding:88px 28px 80px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end">${HERO_COPY}
+    </div>
+  </section>`;
+const heroVideo = `<video src="/video/hero-viper.mp4" poster="/video/hero-viper-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`;
+
+const heroFull = `<section class="hero2 hero2-full">${heroVideo}<div class="hero2-shade"></div>${scrollCue}</section>`;
+const heroFrame = `<section class="hero2 hero2-frame">${heroVideo}<div class="hero2-shade"></div>${scrollCue}</section>`;
+const homeBody = hero => `<main id="main">
+  ${hero}
+  ${introSection}
+  ${HOME_REST}
+</main>`;
+
 add({
   path: '/',
   title: 'Luxx Race | Performance Shop in Dallas, TX — Engine Builds, Boost & Tuning',
   ogTitle: 'Luxx Race — Precision-built performance, without compromise',
   description: 'Dallas, TX performance shop for Corvette, CTS-V, Camaro, Mustang, Viper and Pontiac: engine builds, superchargers and turbos, fuel systems and dyno tuning. Call (214) 305-6153.',
   preload: '<link rel="preload" as="image" href="/video/hero-viper-poster.jpg" fetchpriority="high">\n',
+  schema: [],
+  body: homeBody(heroFull),
+});
+
+// OTHER HOMEPAGE VERSIONS, kept for reference. Unlinked, noindex, not in the sitemap.
+// /home-a/ is the original homepage, /home-b/ the link the client reviewed (same as /), /home-c/ the runner-up.
+const homePreload = '<link rel="preload" as="image" href="/video/hero-viper-poster.jpg" fetchpriority="high">\n';
+add({
+  path: '/home-a/',
+  noindex: true,
+  sitemap: false,
+  title: 'Homepage option A: original | Luxx Race',
+  description: 'Original homepage version A, kept for reference: the copy sits over the Viper video under the first version of the site header.',
+  preload: homePreload,
+  headerHtml: header('/'),
   schema: [],
   body: `<main id="main">
   <section style="position:relative;min-height:88vh;display:grid;align-items:end;overflow:hidden;background:#000">
@@ -375,25 +412,9 @@ add({
 </main>`,
 });
 
-// HOMEPAGE OPTIONS (client review, 2026-12-18). Unlinked, noindex, not in the sitemap.
-// Both use the original luxxrace.com header layout: nav on the left, the wordmark in the
-// middle, call + quote on the right. Home and the logo point back to the option itself.
-const scrollCue = `<a href="#intro" class="scroll-cue" aria-label="Scroll down for more">
-      <span>Scroll</span>
-      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>`;
-const introSection = `<section id="intro" class="intro2" aria-label="About Luxx Race">
-    <img class="intro2-bg" src="/img/intro-zr1.webp" alt="" width="2000" height="1379" loading="lazy" decoding="async">
-    <div style="position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 45%,color-mix(in oklch,var(--acc) 22%,transparent),transparent 70%);pointer-events:none"></div>
-    <div class="intro2-shade"></div>
-    <div data-m="stack hero-grid" style="position:relative;max-width:1280px;width:100%;margin:0 auto;padding:88px 28px 80px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end">${HERO_COPY}
-    </div>
-  </section>`;
-const heroVideo = `<video src="/video/hero-viper.mp4" poster="/video/hero-viper-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`;
-
 for (const opt of [
-  { id: 'b', mode: 'overlay', label: 'B: full-screen video', hero: `<section class="hero2 hero2-full">${heroVideo}<div class="hero2-shade"></div>${scrollCue}</section>` },
-  { id: 'c', mode: 'solid', label: 'C: whole video frame', hero: `<section class="hero2 hero2-frame">${heroVideo}<div class="hero2-shade"></div>${scrollCue}</section>` },
+  { id: 'b', mode: 'overlay', label: 'B: full-screen video', hero: heroFull },
+  { id: 'c', mode: 'solid', label: 'C: whole video frame', hero: heroFrame },
 ]) {
   const path = `/home-${opt.id}/`;
   add({
@@ -405,11 +426,7 @@ for (const opt of [
     preload: '<link rel="preload" as="image" href="/video/hero-viper-poster.jpg" fetchpriority="high">\n',
     headerHtml: headerClassic({ path, home: path, mode: opt.mode }),
     schema: [],
-    body: `<main id="main">
-  ${opt.hero}
-  ${introSection}
-  ${HOME_REST}
-</main>`,
+    body: homeBody(opt.hero),
   });
 }
 
