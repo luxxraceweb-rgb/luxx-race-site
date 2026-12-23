@@ -355,13 +355,13 @@ const HOME_REST = `<div data-m="marquee" aria-hidden="true" style="overflow:hidd
   ${ctaBand()}`;
 
 // HOME = option B, picked by the client 2026-12-22: full-screen video under the
-// original-style header, then the intro on the ZR1 photo.
+// original-style header, then the intro over the ZR1 night-drive video.
 const scrollCue = `<a href="#intro" class="scroll-cue" aria-label="Scroll down for more">
       <span>Scroll</span>
       <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>`;
 const introSection = `<section id="intro" class="intro2" aria-label="About Luxx Race">
-    <img class="intro2-bg" src="/img/intro-zr1.webp" alt="" width="2000" height="1379" loading="lazy" decoding="async">
+    <video class="intro2-bg" data-inview src="/video/intro-zr1.mp4" poster="/video/intro-zr1-poster.jpg" width="1152" height="768" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div style="position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 45%,color-mix(in oklch,var(--acc) 22%,transparent),transparent 70%);pointer-events:none"></div>
     <div class="intro2-shade"></div>
     <div data-m="stack hero-grid" style="position:relative;max-width:1280px;width:100%;margin:0 auto;padding:88px 28px 80px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end">${HERO_COPY}

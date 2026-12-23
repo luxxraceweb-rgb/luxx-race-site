@@ -42,6 +42,15 @@
     onScroll();
   }
 
+  /* ---------- background videos below the fold: load and play only while on screen.
+     Visitors who ask for reduced motion keep the still poster. ---------- */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {}); else target.pause();
+    }), { rootMargin: '300px 0px' });
+    document.querySelectorAll('video[data-inview]').forEach(v => { v.muted = true; io.observe(v); });
+  }
+
   /* ---------- 2. forms ---------- */
   const track = (name, props) => {
     try { window.va && window.va('event', { name, data: props }); } catch (e) {}
