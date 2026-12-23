@@ -296,3 +296,23 @@ html.scrolled .hdr2-overlay { padding-bottom: 0; background: rgba(8, 10, 20, .88
   .phero-bg:not(.phero-own) { object-position: 30% 55%; }
   .phero-shade { background: linear-gradient(180deg, rgba(10, 10, 13, .7) 0%, rgba(10, 10, 13, .55) 40%, rgba(10, 10, 13, .85) 85%, #0a0a0d 100%); }
 }
+
+/* ---------- homepage bottom call to action over the Mustang video ---------- */
+.cta2 { position: relative; overflow: hidden; margin: 96px 0 0; background: #0a0a0d; display: grid; align-items: center; }
+/* the frame keeps the video's own shape, so the car is never cropped */
+.cta2-media { grid-area: 1 / 1; position: relative; justify-self: end; width: min(76%, 1240px); aspect-ratio: 1216 / 736; }
+.cta2-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* every edge melts into the page colour; the bottom matches the footer */
+.cta2-shade { position: absolute; inset: -1px; pointer-events: none;
+  background:
+    linear-gradient(90deg, #0a0a0d 0%, rgba(10, 10, 13, .82) 14%, rgba(10, 10, 13, .45) 34%, rgba(10, 10, 13, 0) 58%, rgba(10, 10, 13, 0) 90%, rgba(10, 10, 13, .7) 100%),
+    linear-gradient(180deg, #0a0a0d 0%, rgba(10, 10, 13, .55) 12%, rgba(10, 10, 13, 0) 30%, rgba(10, 10, 13, 0) 68%, rgba(8, 8, 11, .7) 90%, #0a0a0d 100%); }
+.cta2-in { grid-area: 1 / 1; position: relative; z-index: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 72px 28px; display: grid; gap: 24px; }
+/* the footer is a shade darker than the page: ease into it instead of a visible step */
+.cta2::after { content: ''; position: absolute; inset: auto 0 0; height: 140px; background: linear-gradient(180deg, rgba(6, 6, 8, 0), #060608); pointer-events: none; }
+main:has(> .cta2:last-child) + footer { border-top-color: transparent !important; }
+@media (max-width: 760px) {
+  .cta2-media { grid-area: 1 / 1; width: 100%; }
+  .cta2-in { grid-area: 2 / 1; padding: 8px 18px 56px; }
+  .cta2-shade { background: linear-gradient(180deg, #0a0a0d 0%, rgba(10, 10, 13, 0) 24%, rgba(10, 10, 13, 0) 66%, #0a0a0d 100%); }
+}

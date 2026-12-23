@@ -224,10 +224,27 @@ function leadForm({ idp = 'lf', fixedCategory = null, defaultType = 'quote' } = 
 </div>`;
 }
 
+// The original photo version, now only on /home-a/.
 const ctaBand = (h = 'Tell us your platform and your goal. We’ll map the path.') => `<section data-m="cta" style="margin:96px 0 0;position:relative;overflow:hidden;background:#000">
   <img src="/img/hero-zr1.webp" alt="" width="2000" height="1379" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35">
   <div style="position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0d 20%,rgba(10,10,13,.5) 70%,transparent)"></div>
   <div style="position:relative;max-width:1280px;margin:0 auto;padding:110px 28px;display:grid;gap:24px">
+    <h2 style="margin:0;max-width:640px;font:700 clamp(30px,4.6vw,56px)/1 'Chakra Petch',sans-serif;text-transform:uppercase;text-wrap:balance">${esc(h)}</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a href="/contact/?type=consult" style="${S.btn}">Book a consultation</a>
+      <a href="${site.phoneHref}" style="${S.tel}" data-hover="ghost">Call ${site.phone}</a>
+    </div>
+  </div>
+</section>`;
+
+// Bottom call to action on the homepage, over the client's Mustang garage clip (2026-12-22).
+// The whole car stays in frame: on the right on desktop, above the copy on phones.
+const ctaVideo = (h = 'Tell us your platform and your goal. We’ll map the path.') => `<section data-m="cta" class="cta2">
+  <div class="cta2-media">
+    <video data-inview src="/video/cta-mustang.mp4" poster="/video/cta-mustang-poster.jpg" width="1216" height="736" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="cta2-shade"></div>
+  </div>
+  <div class="cta2-in">
     <h2 style="margin:0;max-width:640px;font:700 clamp(30px,4.6vw,56px)/1 'Chakra Petch',sans-serif;text-transform:uppercase;text-wrap:balance">${esc(h)}</h2>
     <div style="display:flex;flex-wrap:wrap;gap:12px">
       <a href="/contact/?type=consult" style="${S.btn}">Book a consultation</a>
@@ -350,9 +367,7 @@ const HOME_REST = `<div data-m="marquee" aria-hidden="true" style="overflow:hidd
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
       ${posts.slice(0, 3).map(b => postCard(b)).join('\n      ')}
     </div>
-  </section>
-
-  ${ctaBand()}`;
+  </section>`;
 
 // HOME = option B, picked by the client 2026-12-22: full-screen video under the
 // original-style header, then the intro over the ZR1 night-drive video.
@@ -375,6 +390,8 @@ const homeBody = hero => `<main id="main">
   ${hero}
   ${introSection}
   ${HOME_REST}
+
+  ${ctaVideo()}
 </main>`;
 
 add({
@@ -409,6 +426,8 @@ add({
   </section>
 
   ${HOME_REST}
+
+  ${ctaBand()}
 </main>`,
 });
 
